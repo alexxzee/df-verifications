@@ -26,16 +26,28 @@ test('une étape connue pose les fichiers de la reprise sans toucher à l’hist
 });
 
 // Liste des étapes acceptées.
-// Attendu : exactement tp2, ch03, tp3, ch06, ch06-revue, ch07, ch08, ch09, dans cet ordre.
+// Attendu : exactement tp2, ch03, tp3, ch06, ch06-revue, ch07, ch08, ch09, b1, b1-milieu, b1-fin, b1-dossier-b, dans cet ordre.
 // Pourquoi : chaque étape doit correspondre à une branche reprise/* existante ;
 // ce test casse si une étape est ajoutée ou retirée sans qu'on le mette à jour.
 test('les étapes sont celles des branches de reprise', () => {
-  assert.deepEqual(ETAPES, ['tp2', 'ch03', 'tp3', 'ch06', 'ch06-revue', 'ch07', 'ch08', 'ch09']);
+  assert.deepEqual(ETAPES, ['tp2', 'ch03', 'tp3', 'ch06', 'ch06-revue', 'ch07', 'ch08', 'ch09', 'b1', 'b1-milieu', 'b1-fin', 'b1-dossier-b']);
 });
 
 // Étape inexistante « ch42 ».
 // Attendu : une erreur dont le message cite l'étape refusée et la liste des étapes valides.
 // Pourquoi : une faute de frappe ne doit lancer aucune commande git et doit dire quoi taper.
 test('une étape inconnue est refusée avec la liste des étapes', () => {
-  assert.throws(() => commandes('ch42'), /Étape inconnue : ch42\. Étapes : tp2, ch03, tp3, ch06, ch06-revue, ch07, ch08, ch09/); // message complet, liste comprise
+  assert.throws(() => commandes('ch42'), /Étape inconnue : ch42\. Étapes : tp2, ch03, tp3, ch06, ch06-revue, ch07, ch08, ch09, b1, b1-milieu, b1-fin, b1-dossier-b/); // message complet, liste comprise
+});
+
+// Étape b1-dossier-b, jouée dans le second dossier df-commandes-b.
+// Attendu : git fetch de reprise/b1-dossier-b, puis git restore --source=FETCH_HEAD
+// --worktree -- . (fichiers seuls), sans read-tree, clean ni reset.
+// Pourquoi : l'index du second dossier est l'état commun posé par deux-dossiers ;
+// le garder permet à git diff de montrer le travail de l'agent du second dossier.
+test('b1-dossier-b pose les fichiers sans toucher à l’index', () => {
+  assert.deepEqual(commandes('b1-dossier-b'), [
+    ['git', ['fetch', '--depth=1', 'https://github.com/alexxzee/df-commandes-reprises.git', 'reprise/b1-dossier-b']],
+    ['git', ['restore', '--source=FETCH_HEAD', '--worktree', '--', '.']],
+  ]);
 });

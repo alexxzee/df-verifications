@@ -41,5 +41,7 @@ formation/
 | `npm run hook` | le hook de `.claude/settings.json`, `.github/hooks/` ou `.codex/hooks.json`, sur trois actions simulées au format de l’outil (micro-exercice du ch07) |
 | `npm run failles` | la grille de `docs/failles.md` sur `exercices/failles/import-clients.js` : failles trouvées sur cinq et catégories manquantes, sans citer de ligne (micro-exercice du ch04) |
 | `npm run consigne` | la consigne de délégation de `docs/consigne-delegation.md` : cinq rubriques, un fichier qui existe, une commande du `package.json`, aucun renvoi à la conversation (micro-exercice du ch08) |
+| `npm run recette-b1` | les évolutions 1 à 3 de `docs/evolutions-b1.md` (numéro de devis, reste avant franco de port, téléphone) ; `-- 4` ou `-- 5` pour les évolutions de l’atelier à deux dossiers |
+| `npm run deux-dossiers` | pose le second dossier de travail `../df-commandes-b` (branche `dossier-b`, sans commit) ; `-- retirer` le retire |
 
 Si votre dossier `df-verifications` a été cloné avant une séance, mettez-le à jour : `git pull` dans ce dossier.
